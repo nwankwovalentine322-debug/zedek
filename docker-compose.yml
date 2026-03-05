@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: zedek_postgres
+    environment:
+      POSTGRES_USER: zedek
+      POSTGRES_PASSWORD: zedek
+      POSTGRES_DB: zedek
+    ports:
+      - "5432:5432"
+    volumes:
+      - zedek_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zedek"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: zedek_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - zedek_ollama:/root/.ollama
+
+volumes:
+  zedek_pgdata:
+  zedek_ollama:
